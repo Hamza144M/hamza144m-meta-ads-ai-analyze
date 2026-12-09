@@ -12,7 +12,6 @@
   "dependencies": {
     "@maa/core": "0.1.0",
     "@maa/server": "0.1.0",
-    "@supabase/supabase-js": "2.119.2",
     "clsx": "2.1.1",
     "firebase": "11.10.0",
     "jose": "4.15.9",

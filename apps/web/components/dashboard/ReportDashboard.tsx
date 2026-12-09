@@ -18,6 +18,7 @@ import type { Score, StoredAnalysis, StoredReport } from "@maa/core";
 import { ActionPlan } from "@/components/analysis/ActionPlan";
 import { ANALYSIS_SECTIONS, AnalysisView } from "@/components/analysis/AnalysisView";
 import { GeneratePanel } from "@/components/analysis/GeneratePanel";
+import { HireBanner } from "@/components/services/Hire";
 import { ChatPanel } from "@/components/chat/ChatPanel";
 import { CompareView } from "@/components/compare/CompareView";
 import { generateAnalysis, getAnalysis, getReport } from "@/lib/api";
@@ -232,6 +233,7 @@ export function ReportDashboard({ id }: { id: string }) {
         <AnalysisView analysis={{ ...analysis, scorecard: scorecard.length ? scorecard : analysis.scorecard }} />
       )}
       {tab === "plan" && analysis && !generating && <ActionPlan analysis={analysis} />}
+      {(tab === "analysis" || tab === "plan") && analysis && !generating && <HireBanner />}
       {tab === "chat" && <ChatPanel reportId={id} />}
       {tab === "compare" && <CompareView report={d} />}
 

@@ -40,6 +40,6 @@ export async function getUser(req: Request): Promise<AuthUser | null> {
 /** When sign-in is configured, the audit routes need a signed-in user. */
 export async function requireUser(req: Request): Promise<AuthUser | null> {
   const user = await getUser(req);
-  if (authRequired && !user) throw new HttpError(401, "Create a free account or log in to run an audit.", "auth_required");
+  if (authRequired && !user) throw new HttpError(401, "Create a free account or log in to run an audit. Everything is free.", "auth_required");
   return user;
 }

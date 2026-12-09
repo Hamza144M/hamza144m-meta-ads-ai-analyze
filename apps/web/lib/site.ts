@@ -1,4 +1,4 @@
-/** Public site settings used for SEO and billing. All values come from env vars set at build time. */
+/** Public site settings used for SEO. All values come from env vars set at build time. */
 
 function siteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -16,12 +16,13 @@ export const SITE_DESCRIPTION =
   "Upload your Meta Ads Manager CSV or Excel report and get an instant AI audit: KPI dashboard, scorecard, wasted spend, creative fatigue, funnel leaks and a scaling plan. No Facebook login needed.";
 
 /**
- * Hosted checkout links from your payment provider (Lemon Squeezy, Paddle, …).
- * When a link is empty, the plan button falls back to the free upload page.
+ * How visitors hire you for Meta Ads services. Set any of these in Vercel; the
+ * "Need help fixing your ads?" section and buttons only show when at least one is set.
+ * NEXT_PUBLIC_WHATSAPP_NUMBER: digits with country code, e.g. 923001234567.
  */
-export const CHECKOUT_URLS = {
-  pro: process.env.NEXT_PUBLIC_CHECKOUT_URL_PRO?.trim() || "",
-  agency: process.env.NEXT_PUBLIC_CHECKOUT_URL_AGENCY?.trim() || "",
+export const HIRE_CONTACT = {
+  whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, ""),
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
+  formUrl: process.env.NEXT_PUBLIC_HIRE_FORM_URL?.trim() || "",
 };
-
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
+export const HIRE_ENABLED = Boolean(HIRE_CONTACT.whatsapp || HIRE_CONTACT.email || HIRE_CONTACT.formUrl);
