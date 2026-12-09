@@ -5,6 +5,7 @@ import { FinalCTA } from "@/components/landing/FinalCTA";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { FreeForEveryone } from "@/components/landing/FreeForEveryone";
+import { HireSection } from "@/components/services/Hire";
 import { Testimonials } from "@/components/landing/Testimonials";
 import { Footer } from "@/components/ui/Footer";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -44,6 +45,7 @@ export default function LandingPage() {
         <AnalysisPreview />
         <FreeForEveryone />
         <Testimonials />
+        <HireSection />
         <FAQ />
         <FinalCTA />
       </main>
