@@ -26,7 +26,7 @@ function friendly(code: string): string {
 }
 
 export function LoginForm({ mode = "signin" }: { mode?: "signin" | "signup" }) {
-  const { enabled, user, refreshAccount } = useAuth();
+  const { enabled, user } = useAuth();
   const router = useRouter();
   const params = useSearchParams();
   const fallback = mode === "signup" ? "/upload" : "/reports";
@@ -75,7 +75,6 @@ export function LoginForm({ mode = "signin" }: { mode?: "signin" | "signup" }) {
       const cred = await createUserWithEmailAndPassword(auth, email, password);
       const displayName = name.trim();
       if (displayName) await updateProfile(cred.user, { displayName });
-      await refreshAccount(displayName || undefined);
       setCreated(true);
     }).finally(() => setCreated(true));
   };

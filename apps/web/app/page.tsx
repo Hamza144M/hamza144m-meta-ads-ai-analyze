@@ -4,14 +4,13 @@ import { Features } from "@/components/landing/Features";
 import { FinalCTA } from "@/components/landing/FinalCTA";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
-import { Pricing } from "@/components/landing/Pricing";
+import { FreeForEveryone } from "@/components/landing/FreeForEveryone";
 import { Testimonials } from "@/components/landing/Testimonials";
 import { Footer } from "@/components/ui/Footer";
-import { PLANS } from "@/components/landing/Pricing";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { Navbar } from "@/components/ui/Navbar";
 
-// Structured data so Google understands the product, its prices and the FAQ.
+// Structured data so Google understands the product, that it is free, and the FAQ.
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -24,7 +23,7 @@ const jsonLd = {
       description: SITE_DESCRIPTION,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
-      offers: PLANS.map((p) => ({ "@type": "Offer", name: p.name, price: String(p.price), priceCurrency: "USD" })),
+      offers: { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" },
     },
     {
       "@type": "FAQPage",
@@ -43,7 +42,7 @@ export default function LandingPage() {
         <Features />
         <HowItWorks />
         <AnalysisPreview />
-        <Pricing />
+        <FreeForEveryone />
         <Testimonials />
         <FAQ />
         <FinalCTA />

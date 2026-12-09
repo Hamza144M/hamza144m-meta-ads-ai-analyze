@@ -31,7 +31,7 @@ function SignupGate() {
       </span>
       <p className="mt-5 text-lg font-semibold text-slate-900 dark:text-white">Create a free account to run your audit</p>
       <p className="mt-1 max-w-md text-sm text-slate-600 dark:text-slate-400">
-        Free accounts get 3 AI audits every day. It takes 30 seconds and no card is needed.
+        Every feature is free with no daily limit. It takes 30 seconds and no card is needed.
       </p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <Link href="/signup?next=/upload" className="btn-primary h-11 px-6">
@@ -45,25 +45,8 @@ function SignupGate() {
   );
 }
 
-/** "2 of 3 free audits left today" line for free accounts. */
-function UsageLine() {
-  const { account } = useAuth();
-  if (!account) return null;
-  if (!account.limits)
-    return <p className="text-center text-sm text-slate-500">{account.plan === "agency" ? "Agency" : "Pro"} plan: unlimited audits.</p>;
-  const left = Math.max(0, account.limits.audits - account.used.audits);
-  return (
-    <p className="text-center text-sm text-slate-500">
-      Free plan: {left} of {account.limits.audits} audits left today.{" "}
-      <Link href="/pricing" className="font-medium text-brand-600 hover:underline dark:text-brand-400">
-        Upgrade for unlimited
-      </Link>
-    </p>
-  );
-}
-
 export function Dropzone() {
-  const { enabled, user, loading, refreshAccount } = useAuth();
+  const { enabled, user, loading } = useAuth();
   const router = useRouter();
   const params = useSearchParams();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -86,14 +69,13 @@ export function Dropzone() {
       setStatus("uploading");
       try {
         const { id } = await uploadReport(f, currency || undefined);
-        void refreshAccount();
         router.push(`/reports/${id}`);
       } catch (e) {
         setError(e instanceof Error ? e.message : "Upload failed.");
         setStatus("error");
       }
     },
-    [router, currency, refreshAccount],
+    [router, currency],
   );
 
   const trySample = useCallback(async () => {
@@ -128,7 +110,6 @@ export function Dropzone() {
 
   return (
     <div className="space-y-4">
-      <UsageLine />
       <div
         role="button"
         tabIndex={0}

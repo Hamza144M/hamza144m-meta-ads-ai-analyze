@@ -14,7 +14,7 @@ export default function LoginPage() {
         </div>
         <div className="card mt-8 p-6 sm:p-8">
           <h1 className="text-center text-xl font-bold text-slate-900 dark:text-white">Welcome back</h1>
-          <p className="mb-6 mt-1 text-center text-sm text-slate-500">Log in to run your audits and see your plan.</p>
+          <p className="mb-6 mt-1 text-center text-sm text-slate-500">Log in to run your free audits.</p>
           <Suspense>
             <LoginForm />
           </Suspense>

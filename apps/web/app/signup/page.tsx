@@ -5,7 +5,7 @@ import { LoginForm } from "../login/LoginForm";
 
 export const metadata: Metadata = {
   title: "Create your free account",
-  description: "Sign up free and get 3 AI audits of your Meta Ads reports every day.",
+  description: "Sign up free and get unlimited AI audits of your Meta Ads reports. Every feature is free.",
   alternates: { canonical: "/signup" },
 };
 
@@ -18,7 +18,7 @@ export default function SignupPage() {
         </div>
         <div className="card mt-8 p-6 sm:p-8">
           <h1 className="text-center text-xl font-bold text-slate-900 dark:text-white">Create your free account</h1>
-          <p className="mb-6 mt-1 text-center text-sm text-slate-500">3 free audits every day. No card needed.</p>
+          <p className="mb-6 mt-1 text-center text-sm text-slate-500">Everything is free. No limits, no card needed.</p>
           <Suspense>
             <LoginForm mode="signup" />
           </Suspense>

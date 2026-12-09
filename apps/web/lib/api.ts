@@ -20,12 +20,11 @@ export class ApiError extends Error {
   }
 }
 
-/** Send the user to sign up, or to the plans, when the server says so. */
+/** Send the user to sign up when the server says an account is needed. */
 function redirectFor(code: string | undefined): void {
   if (typeof window === "undefined") return;
   const here = window.location.pathname + window.location.search;
-  if (code === "limit_reached") window.location.assign("/pricing?reason=limit");
-  else if (code === "auth_required") window.location.assign(`/signup?next=${encodeURIComponent(here)}`);
+  if (code === "auth_required") window.location.assign(`/signup?next=${encodeURIComponent(here)}`);
 }
 
 async function errorFrom(res: Response): Promise<ApiError> {
@@ -247,37 +246,4 @@ export async function updateReportSettings(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(settings),
   });
-}
-
-export interface Account {
-  user: { id: string; email: string | null; name: string | null };
-  plan: "starter" | "pro" | "agency";
-  planStatus: string | null;
-  renewsAt: string | null;
-  endsAt: string | null;
-  /** Daily allowance on the free plan; null on paid plans. */
-  limits: { audits: number; analyses: number; chats: number } | null;
-  used: { audits: number; analyses: number; chats: number };
-}
-
-/** The signed-in user's plan and today's usage (Vercel-only mode). */
-export async function getAccount(): Promise<Account | null> {
-  if (!LOCAL_MODE) return null;
-  const headers = await authHeader();
-  if (!headers.Authorization) return null;
-  const res = await fetch("/api/local/me", { headers, cache: "no-store" }).catch(() => null);
-  return res?.ok ? ((await res.json()) as Account) : null;
-}
-
-/** Save the profile (with the name entered at sign-up). */
-export async function registerProfile(name?: string): Promise<Account | null> {
-  if (!LOCAL_MODE) return null;
-  const headers = await authHeader();
-  if (!headers.Authorization) return null;
-  const res = await fetch("/api/local/me", {
-    method: "POST",
-    headers: { ...headers, "Content-Type": "application/json" },
-    body: JSON.stringify({ name: name || undefined }),
-  }).catch(() => null);
-  return res?.ok ? ((await res.json()) as Account) : null;
 }

@@ -45,7 +45,7 @@ Items marked **ASSUMPTION** in code are listed here so they can be confirmed or 
 
 ## Product
 
-- Pricing plans and testimonials on the landing page are **placeholders**. Replace before launch.
+- The site is free for everyone (no paid plans or limits). Testimonials on the landing page are **placeholders**. Replace before launch.
 - Uploads work anonymously; signing in (when Firebase is configured) attaches them to the user's "My reports". The report's random UUID acts as an unlisted share link, so anyone with the link can view, analyze, chat with and export it.
 - Chat history is kept in the viewer's browser session only, not in the database.
 - Exports include the latest AI analysis when one exists; otherwise they contain the dashboard data and scorecard with a note to run the analysis.

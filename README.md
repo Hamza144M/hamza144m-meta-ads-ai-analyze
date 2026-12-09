@@ -4,7 +4,7 @@ Upload a Meta Ads Manager export (CSV or XLSX) and get an instant performance da
 
 ## Features
 
-- **Landing page**: hero, features, how it works, AI analysis preview, pricing, testimonials, FAQ, footer; light and dark mode; mobile-first
+- **Landing page**: hero, features, how it works, AI analysis preview, "free for everyone" section, testimonials, FAQ, footer; light and dark mode; mobile-first
 - **Upload**: drag-and-drop CSV / XLSX from Ads Manager, no Meta login; automatic column mapping; bundled sample report
 - **Any currency**: auto-detected from headers like "Amount spent (PKR)", or picked from every ISO currency (PKR, INR, USD, AED, …) on upload or later from the dashboard
 - **Dashboard**: 20 KPIs (spend, campaigns, ad sets, ads, impressions, reach, CPM, CPC, CTR, frequency, clicks, link clicks, LP views, leads, messages, purchases, ROAS, cost per result, revenue, conversion rate), trend chart, campaign comparison, spend share, conversion funnel, age / gender / location / placement breakdowns, sortable table

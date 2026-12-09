@@ -22,10 +22,9 @@ export const FAQS = [
     a: "The AI only reasons over the numbers in your file and shows the metrics behind each recommendation. Treat it like a sharp second opinion: verify big budget moves in Ads Manager.",
   },
   {
-    q: "How do I pay, and can I cancel?",
-    a: "Paid plans are billed monthly by card (Visa, Mastercard, Amex and more) through our secure payment provider. Your card details never touch our servers, and you can cancel anytime.",
+    q: "Is it really free?",
+    a: "Yes. Every feature is free for everyone: unlimited audits, AI analysis, AI chat, ad comparisons and PDF, Excel and Word exports. There are no paid plans and no card is needed.",
   },
-  { q: "Can I white-label reports for clients?", a: "Yes, on the Agency plan. Exports can carry your logo and colors." },
 ];
 
 export function FAQ() {
