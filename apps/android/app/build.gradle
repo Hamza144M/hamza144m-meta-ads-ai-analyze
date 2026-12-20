@@ -1,0 +1,64 @@
+plugins {
+    id "com.android.application"
+}
+
+def twaHost = project.property("twaHost")
+def twaStartPath = project.property("twaStartPath")
+
+android {
+    namespace "io.github.hamza144m.metaadsanalyzer"
+    compileSdk 36
+
+    defaultConfig {
+        // The package name is permanent once the app is on Play: never change it.
+        applicationId "io.github.hamza144m.metaadsanalyzer"
+        minSdk 24
+        targetSdk 36
+        // Bump versionCode (+1) for every upload to Play. CI can override with -PversionCode=N.
+        versionCode((project.findProperty("versionCode") ?: "1") as int)
+        versionName project.findProperty("versionName") ?: "1.0.0"
+
+        manifestPlaceholders = [
+            hostName: twaHost,
+            launchUrl: "https://" + twaHost + twaStartPath,
+        ]
+        resValue "string", "launchUrl", "https://" + twaHost + twaStartPath
+        resValue "string", "asset_statements",
+            "[{\\\"relation\\\": [\\\"delegate_permission/common.handle_all_urls\\\"], \\\"target\\\": {\\\"namespace\\\": \\\"web\\\", \\\"site\\\": \\\"https://" + twaHost + "\\\"}}]"
+    }
+
+    signingConfigs {
+        release {
+            // Supplied by CI (GitHub secrets) or ~/.gradle/gradle.properties. Never commit the keystore.
+            def ks = System.getenv("ANDROID_KEYSTORE_PATH") ?: project.findProperty("ANDROID_KEYSTORE_PATH")
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: project.findProperty("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS") ?: project.findProperty("ANDROID_KEY_ALIAS") ?: "upload"
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD") ?: project.findProperty("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        resValues true
+    }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.6.2"
+}
